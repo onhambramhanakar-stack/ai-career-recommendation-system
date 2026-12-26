@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { StudentGuideProvider } from './context/StudentGuideContext.jsx';
 
@@ -42,10 +42,11 @@ function PublicOnlyRoute({ children }) {
 }
 
 export default function App() {
+  const Router = import.meta.env.VITE_DEMO_MODE === 'true' ? HashRouter : BrowserRouter;
   return (
     <AuthProvider>
       <StudentGuideProvider>
-        <BrowserRouter>
+        <Router>
           <Routes>
             <Route
               path="/login"
@@ -75,7 +76,7 @@ export default function App() {
             <Route path="/progress" element={<Navigate to="/plan?view=progress" replace />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>
-        </BrowserRouter>
+        </Router>
       </StudentGuideProvider>
     </AuthProvider>
   );

@@ -1,6 +1,12 @@
+import { demoApiFetch } from '../demoApi.js';
+
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 export async function apiFetch(path, options = {}) {
+  if (DEMO_MODE) {
+    return demoApiFetch(path, options);
+  }
   const url = path.startsWith('http') ? path : `${BASE_URL}${path}`;
   const headers = {
     ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
