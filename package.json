@@ -1,0 +1,15 @@
+{
+  "name": "career-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Career Atlas — AI-Based Personalized Career Recommendation System for College Students",
+  "scripts": {
+    "migrate": "node database/migrate.js",
+    "seed": "node database/seeds/seed.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test:server": "npm --prefix server test",
+    "build:client": "npm --prefix client run build"
+  }
+}

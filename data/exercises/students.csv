@@ -1,0 +1,13 @@
+student_id,student_name,department_id,semester,enrollment_year
+S01,Aditi Kulkarni,101,3,2025
+S02,Rohan Deshmukh,101,3,2025
+S03,Sneha Nair,101,1,2026
+S04,Karthik Iyer,101,1,2026
+S05,Meera Joshi,102,5,2024
+S06,Arjun Verma,102,5,2024
+S07,Priya Sharma,102,3,2025
+S08,Vikram Patel,103,5,2024
+S09,Ananya Sen,103,3,2025
+S10,Devendra Rao,103,1,2026
+S11,Neha Gupta,104,3,2025
+S12,Siddharth Menon,104,1,2026

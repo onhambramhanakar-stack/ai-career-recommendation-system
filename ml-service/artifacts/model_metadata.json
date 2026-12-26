@@ -1,0 +1,143 @@
+{
+  "model_version": "logreg-demo-v1",
+  "trained_at": "2026-12-11T06:16:03.863571+00:00",
+  "random_seed": 42,
+  "feature_schema": {
+    "input_features": [
+      "skills_score",
+      "aptitude_score",
+      "interests_score",
+      "subjects_goals_score",
+      "evidence_coverage"
+    ],
+    "transformed_features": [
+      "skills_score",
+      "aptitude_score",
+      "interests_score",
+      "subjects_goals_score",
+      "evidence_coverage",
+      "missingindicator_skills_score",
+      "missingindicator_aptitude_score",
+      "missingindicator_interests_score",
+      "missingindicator_subjects_goals_score"
+    ],
+    "excluded_identifiers_and_demographics": [
+      "anonymous_student_id (grouping only)",
+      "career_slug (pair join only)",
+      "names, email, caste, religion, gender (never collected or used)"
+    ],
+    "preprocessing": "SimpleImputer(strategy='median', add_indicator=True) + StandardScaler()",
+    "estimator": "LogisticRegression(C=0.05)"
+  },
+  "data_provenance": {
+    "total_rows": 324,
+    "labeled_rows": 288,
+    "unlabeled_rows_excluded": 36,
+    "reviewer_sources": [
+      "pending_counselor_review",
+      "synthetic_demo_fixture"
+    ],
+    "is_synthetic_fixture": true,
+    "disclosure": "Synthetic metrics describe the labeled local fixture only. Activating a learned model for genuine student guidance requires reviewed real counselor data and documented held-out evaluation."
+  },
+  "split_summary": {
+    "grouping_column": "anonymous_student_id",
+    "disjoint_student_groups_verified": true,
+    "train_students": 27,
+    "train_rows": 162,
+    "validation_students": 10,
+    "validation_rows": 60,
+    "test_students": 11,
+    "test_rows": 66
+  },
+  "tuning_summary": {
+    "selected_C": 0.05,
+    "candidates": [
+      {
+        "C": 0.05,
+        "val_ndcg_at_3": 1.0,
+        "val_precision_at_3": 0.3333,
+        "val_roc_auc": 1.0
+      },
+      {
+        "C": 0.1,
+        "val_ndcg_at_3": 1.0,
+        "val_precision_at_3": 0.3333,
+        "val_roc_auc": 1.0
+      },
+      {
+        "C": 0.5,
+        "val_ndcg_at_3": 1.0,
+        "val_precision_at_3": 0.3333,
+        "val_roc_auc": 1.0
+      },
+      {
+        "C": 1.0,
+        "val_ndcg_at_3": 1.0,
+        "val_precision_at_3": 0.3333,
+        "val_roc_auc": 1.0
+      },
+      {
+        "C": 2.0,
+        "val_ndcg_at_3": 1.0,
+        "val_precision_at_3": 0.3333,
+        "val_roc_auc": 1.0
+      },
+      {
+        "C": 5.0,
+        "val_ndcg_at_3": 1.0,
+        "val_precision_at_3": 0.3333,
+        "val_roc_auc": 1.0
+      }
+    ]
+  },
+  "evaluation_summary": {
+    "held_out_learned": {
+      "k": 3,
+      "student_count": 11,
+      "students_with_positives": 10,
+      "students_without_positives": 1,
+      "zero_positive_handling": "Students with 0 positive reviewed roles are counted in student_count and precision_at_3_all_students (contributing 0.0), and excluded from ndcg_at_3 and precision_at_3_with_positives because IDCG@3 is 0.",
+      "candidate_coverage": {
+        "total_reviewed_pairs": 66,
+        "mean_candidates_per_student": 6.0,
+        "min_candidates_per_student": 6,
+        "max_candidates_per_student": 6
+      },
+      "precision_at_3": 0.3333,
+      "precision_at_3_all_students": 0.303,
+      "ndcg_at_3": 1.0,
+      "roc_auc": 0.9982
+    },
+    "held_out_catalog_baseline": {
+      "k": 3,
+      "student_count": 11,
+      "students_with_positives": 10,
+      "students_without_positives": 1,
+      "zero_positive_handling": "Students with 0 positive reviewed roles are counted in student_count and precision_at_3_all_students (contributing 0.0), and excluded from ndcg_at_3 and precision_at_3_with_positives because IDCG@3 is 0.",
+      "candidate_coverage": {
+        "total_reviewed_pairs": 66,
+        "mean_candidates_per_student": 6.0,
+        "min_candidates_per_student": 6,
+        "max_candidates_per_student": 6
+      },
+      "precision_at_3": 0.3333,
+      "precision_at_3_all_students": 0.303,
+      "ndcg_at_3": 1.0,
+      "roc_auc": 1.0
+    },
+    "comparison_note": "On this synthetic held-out fixture, the learned model did not outperform the catalog baseline (NDCG@3 diff +0.0000, Precision@3 diff +0.0000, ROC-AUC diff -0.0018). Keep the catalog matcher as default until real counselor-reviewed data shows a verified gain."
+  },
+  "model_coefficients": {
+    "skills_score": 0.5767,
+    "aptitude_score": 0.5316,
+    "interests_score": 0.6151,
+    "subjects_goals_score": 0.4249,
+    "evidence_coverage": 0.0211,
+    "missingindicator_skills_score": -0.0344,
+    "missingindicator_aptitude_score": -0.0554,
+    "missingindicator_interests_score": -0.01,
+    "missingindicator_subjects_goals_score": 0.1173
+  },
+  "intercept": -2.5933
+}

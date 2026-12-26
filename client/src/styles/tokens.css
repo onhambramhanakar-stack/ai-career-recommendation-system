@@ -1,0 +1,50 @@
+:root {
+  /* Core Career Atlas Palette */
+  --ivory-bg: #FFFDF5;
+  --sage-surface: #ECF4E6;
+  --sage-border: #C9DBC0;
+  --teal-primary: #07594A;
+  --teal-hover: #054438;
+  --teal-soft: #E0EFEA;
+  --surface-white: #FFFFFF;
+
+  --ink-primary: #142621;
+  --ink-muted: #3F5750;
+  --border-hairline: #D4DFCE;
+  --border-input: #A8BDB3;
+
+  /* Semantic Status Tokens (always paired with explicit text) */
+  --mint-bg: #DFF0E7;
+  --mint-border: #9CC7B3;
+  --mint-text: #064438;
+
+  --amber-bg: #FAF0D4;
+  --amber-border: #D9B768;
+  --amber-text: #4F3806;
+
+  --neutral-bg: #EFEFE6;
+  --neutral-border: #C8CEC2;
+  --neutral-text: #3A4D47;
+
+  --danger-bg: #FCECEC;
+  --danger-border: #E0A8A8;
+  --danger-text: #6E1C1C;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* Spacing & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --tap-min: 44px;
+  --header-height: 68px;
+}
