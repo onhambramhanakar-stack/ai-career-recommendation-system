@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+.env
+*.log
+ml-service/artifacts/*.joblib
+ml-service/artifacts/*.json
